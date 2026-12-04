@@ -1,0 +1,23 @@
+{
+  "entity": {
+    "sensor": {
+      "engine": {
+        "default": "mdi:cog-transfer-outline"
+      },
+      "target": {
+        "default": "mdi:check-circle-outline",
+        "state": {
+          "diverged": "mdi:alert-circle-outline",
+          "overridden": "mdi:hand-back-right-outline",
+          "no_rule": "mdi:minus-circle-outline",
+          "unavailable": "mdi:help-circle-outline"
+        }
+      }
+    }
+  },
+  "services": {
+    "reload": {
+      "service": "mdi:reload"
+    }
+  }
+}

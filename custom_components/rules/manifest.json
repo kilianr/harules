@@ -1,0 +1,21 @@
+{
+  "domain": "rules",
+  "name": "HArules",
+  "codeowners": [
+    "@kilianr"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "frontend",
+    "http",
+    "panel_custom",
+    "websocket_api"
+  ],
+  "documentation": "https://kilianr.github.io/harules/",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/kilianr/harules/issues",
+  "quality_scale": "platinum",
+  "single_config_entry": true,
+  "version": "1.0.0"
+}
