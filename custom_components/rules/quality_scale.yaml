@@ -1,0 +1,100 @@
+rules:
+  # Bronze
+  action-setup: done
+  appropriate-polling:
+    status: exempt
+    comment: HArules does not poll; it reacts to state changes and pushes to its sensors (should_poll is False).
+  brands: done
+  common-modules:
+    status: exempt
+    comment: No data update coordinator and no shared base entity (two unrelated sensor classes).
+  config-flow: done
+  config-flow-test-coverage: done
+  dependency-transparency:
+    status: exempt
+    comment: No requirements beyond Home Assistant itself.
+  docs-actions: done
+  docs-high-level-description: done
+  docs-installation-instructions: done
+  docs-removal-instructions: done
+  docs-conditions:
+    status: exempt
+    comment: The integration provides no conditions.
+  docs-triggers:
+    status: exempt
+    comment: The integration provides no triggers.
+  entity-event-setup:
+    status: exempt
+    comment: Entities subscribe to nothing; the engine pushes each new record to its sensor.
+  entity-unique-id: done
+  has-entity-name: done
+  runtime-data: done
+  test-before-configure: done
+  test-before-setup:
+    status: exempt
+    comment: No device or service to connect to. Problems in the rules directory are raised as repair issues, so the rules that do load keep running.
+  unique-config-entry: done
+
+  # Silver
+  action-exceptions: done
+  config-entry-unloading: done
+  docs-configuration-parameters: done
+  docs-installation-parameters: done
+  entity-unavailable:
+    status: exempt
+    comment: The sensors report HArules' own state; there is no device that could become unreachable.
+  integration-owner: done
+  log-when-unavailable:
+    status: exempt
+    comment: No device or service connection.
+  parallel-updates: done
+  reauthentication-flow:
+    status: exempt
+    comment: No authentication.
+  test-coverage: done
+
+  # Gold
+  devices: done
+  diagnostics: done
+  discovery:
+    status: exempt
+    comment: Nothing to discover; HArules is a local service.
+  discovery-update-info:
+    status: exempt
+    comment: Nothing to discover.
+  docs-data-update: done
+  docs-examples: done
+  docs-known-limitations: done
+  docs-supported-devices: done
+  docs-supported-functions: done
+  docs-troubleshooting: done
+  docs-use-cases: done
+  dynamic-devices:
+    status: exempt
+    comment: One service device per entry. Sensors for new target entities are added on every rule reload.
+  entity-category: done
+  entity-device-class:
+    status: exempt
+    comment: The sensors report status text ("ok", "overridden", "unavailable", …); "unavailable" is a status value, so the enum device class does not fit.
+  entity-disabled-by-default:
+    status: exempt
+    comment: The diagnostic sensors are the integration's only entities and are meant for automations (winner_rule, override status).
+  entity-translations: done
+  exception-translations: done
+  icon-translations: done
+  reconfiguration-flow:
+    status: exempt
+    comment: Every setting can be changed in the options flow.
+  repair-issues: done
+  stale-devices:
+    status: exempt
+    comment: The only device is the service device, removed with the entry.
+
+  # Platinum
+  async-dependency:
+    status: exempt
+    comment: No library dependency.
+  inject-websession:
+    status: exempt
+    comment: No HTTP requests.
+  strict-typing: done

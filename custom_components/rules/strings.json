@@ -1,0 +1,95 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up HArules",
+        "data": {
+          "rules_dir": "Rules directory"
+        },
+        "data_description": {
+          "rules_dir": "Path to the directory containing your *.yaml rule files. The directory will be created if it does not exist."
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "HArules is already set up.",
+      "single_instance_allowed": "HArules is already set up. It can only be set up once.",
+      "cannot_create_dir": "Could not create the rules directory during import. Check the path and permissions."
+    },
+    "error": {
+      "cannot_create_dir": "Could not create the rules directory. Check the path and permissions."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "HArules options",
+        "data": {
+          "rules_dir": "Rules directory",
+          "dry_run": "Dry run",
+          "assume_override_on_startup": "Assume override on startup",
+          "more_info_status": "Show HArules status in entity dialogs"
+        },
+        "data_description": {
+          "rules_dir": "Path to the directory containing your *.yaml rule files.",
+          "dry_run": "Log intended service calls without executing them. Useful for testing.",
+          "assume_override_on_startup": "Treat diverged entities at startup as user overrides rather than enforcing the rule immediately.",
+          "more_info_status": "Adds one line with the controlling rule or the manual override (with a Clear button) to Home Assistant's entity dialog, for admins."
+        }
+      }
+    },
+    "error": {
+      "cannot_create_dir": "Could not create the rules directory. Check the path and permissions."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "engine": {
+        "name": "Engine"
+      },
+      "target": {
+        "name": "{entity}"
+      }
+    }
+  },
+  "services": {
+    "reload": {
+      "name": "Reload",
+      "description": "Reloads all rule files from the rules directory, and the settings from the rules block in configuration.yaml, without restarting Home Assistant."
+    },
+    "cancel_override": {
+      "name": "Cancel override",
+      "description": "Hands entities back to their rules: clears their manual overrides and enforces the winning rule's state right away, like Clear override in the HArules panel. Entities without an override are left as they are."
+    }
+  },
+  "exceptions": {
+    "reload_failed": {
+      "message": "Rules reloaded, but these rule files could not be loaded: {problems}. The rules from the other files are running."
+    },
+    "not_loaded": {
+      "message": "HArules is not loaded. Check the integration under Settings → Devices & services."
+    }
+  },
+  "issues": {
+    "rules_dir_missing": {
+      "title": "The HArules rules directory does not exist",
+      "description": "HArules reads its rule files from this directory, but it does not exist:\n\n{problems}\n\nNo rules are running. Create the directory, or choose another one under Settings → Devices & services → HArules → Configure."
+    },
+    "files_not_loaded": {
+      "title": "HArules rule files could not be loaded",
+      "description": "These rule files contain errors. None of their rules are running until the file is fixed:\n\n{problems}\n\nFix the files, then reload the rules (Developer tools → YAML → HArules, or save a rule in the HArules panel). The rules of the other files keep running."
+    },
+    "invalid_rules": {
+      "title": "Parts of HArules rules are invalid",
+      "description": "Home Assistant rejected these parts of your rules. The rest of each rule is running:\n\n{problems}\n\nFix the rules, then reload them."
+    },
+    "rule_conflicts": {
+      "title": "HArules rules conflict across files",
+      "description": "Two rule files use the same priority or id. The later rule (by file name, then position) is disabled or not loaded:\n\n{problems}\n\nGive each rule a unique id and priority, then reload the rules."
+    },
+    "rule_warnings": {
+      "title": "HArules rules have warnings",
+      "description": "The rules load and run, but some settings may not do what you expect:\n\n{problems}"
+    }
+  }
+}
