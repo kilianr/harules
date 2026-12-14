@@ -31,7 +31,7 @@ import logging
 from collections.abc import Callable, Iterator
 from typing import Any
 
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
 
 from .models import AllCondition, AnyCondition, ConditionNode, HACondition, NotCondition, Rule
 
@@ -181,9 +181,13 @@ class HAConditionManager:
                 self._track_template(node.config["value_template"], on_change)
 
         if need_poll:
-            self._unsubs.append(
-                async_track_time_interval(self._hass, lambda _now: on_change(), POLL_INTERVAL)
-            )
+            # @callback: HA runs plain functions in a worker thread, where
+            # on_change could not start a cycle.
+            @callback
+            def _poll(_now: Any) -> None:
+                on_change()
+
+            self._unsubs.append(async_track_time_interval(self._hass, _poll, POLL_INTERVAL))
         if generation != self._generation:  # untracked meanwhile → drop ours
             self.async_untrack()
 
@@ -194,11 +198,15 @@ class HAConditionManager:
         )
         from homeassistant.helpers.template import Template  # noqa: PLC0415
 
+        @callback
+        def _template_changed(*_args: Any) -> None:
+            on_change()
+
         try:
             info = async_track_template_result(
                 self._hass,
                 [TrackTemplate(Template(template_str, self._hass), None)],
-                lambda *_args: on_change(),
+                _template_changed,
             )
             self._unsubs.append(info.async_remove)
         except Exception:  # noqa: BLE001

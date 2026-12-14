@@ -1512,7 +1512,8 @@ class HARulesEngine:
         if action.dry_run:
             _LOGGER.info(
                 "harules: dry-run — would call %s.%s with %s",
-                domain, service, action.data,
+                domain, service,
+                {k: ("***" if k in WRITE_ONLY_PROPERTIES else v) for k, v in action.data.items()},
             )
             return True
         return await self._tracked_service_call(domain, service, action.data)

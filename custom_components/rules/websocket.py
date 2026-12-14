@@ -692,13 +692,15 @@ def _ui_rules_path(engine: Any) -> Path:
 
 
 def _is_editable(engine: Any, rule: Any) -> bool:
-    """Like HA's automations: only rules stored in the UI-managed file are editable."""
+    """Like HA's automations: only rules stored in the UI-managed file are editable.
+
+    A pure path comparison — runs on the event loop for every rule of
+    ``list_rules``, so it must not touch the disk (no ``resolve()``).  The
+    loader builds ``source_file`` from the same rules directory.
+    """
     if rule.source_file is None:
         return False
-    try:
-        return Path(rule.source_file).resolve() == _ui_rules_path(engine).resolve()
-    except OSError:
-        return False
+    return Path(rule.source_file) == _ui_rules_path(engine)
 
 
 def _read_only_message(engine: Any, rule: Any) -> str:
